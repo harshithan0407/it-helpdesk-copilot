@@ -10,3 +10,4 @@ models/
 data/synthetic/cache_*.jsonl
 data/labels/cache_*.jsonl
 .ipynb_checkpoints/
+!models/fix_classifier.joblib
