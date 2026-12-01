@@ -1,0 +1,12 @@
+.venv/
+venv/
+.env
+.git/
+__pycache__/
+*.pyc
+.pytest_cache/
+data/raw/
+data/synthetic/cache_*.jsonl
+models/checkpoints/
+notebooks/
+.ipynb_checkpoints/

@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+data/raw/
+data/processed/
+data/index/
+models/
+data/synthetic/cache_*.jsonl
+data/labels/cache_*.jsonl
+.ipynb_checkpoints/

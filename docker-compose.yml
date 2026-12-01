@@ -1,0 +1,30 @@
+# Runs the API and the web app together, the way a real deployment is split.
+#   docker compose up --build
+#   API:     http://localhost:8000/docs
+#   Web app: http://localhost:7860
+services:
+  api:
+    build: .
+    command: uvicorn api.main:app --host 0.0.0.0 --port 8000
+    ports: ["8000:8000"]
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - hf-cache:/app/.cache/huggingface   # download the embedding model only once
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 10s
+      retries: 30
+
+  web:
+    build: .
+    environment:
+      API_URL: http://api:8000    # the web app calls the API instead of loading the model itself
+    ports: ["7860:7860"]
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  hf-cache:

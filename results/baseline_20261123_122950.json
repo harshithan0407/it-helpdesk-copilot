@@ -1,0 +1,28 @@
+{
+  "timestamp": "20261123_122950",
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "n_kb": 12732,
+  "n_test": 2247,
+  "results": {
+    "always-majority-queue (sanity floor)": {
+      "Hit@1": 0.4557,
+      "kNN-Acc": 0.4557
+    },
+    "tfidf": {
+      "Hit@1": 0.8318,
+      "Hit@5": 0.9421,
+      "P@5": 0.5413,
+      "MRR@10": 0.8759,
+      "kNN-Acc": 0.664,
+      "ms/query": 0.2687
+    },
+    "embedding": {
+      "Hit@1": 0.8282,
+      "Hit@5": 0.9421,
+      "P@5": 0.5498,
+      "MRR@10": 0.8748,
+      "kNN-Acc": 0.6618,
+      "ms/query": 2.1937
+    }
+  }
+}

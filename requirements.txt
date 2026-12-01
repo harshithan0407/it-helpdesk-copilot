@@ -1,0 +1,16 @@
+pandas>=2.0
+numpy>=1.26
+scikit-learn>=1.3
+datasets>=2.18
+sentence-transformers>=3.0
+# faiss-cpu>=1.8      # optional, only for 100k+ tickets: pip install faiss-cpu and set USE_FAISS=1 (crashes on macOS)
+# Week 2
+openai>=1.40          # client for any OpenAI-compatible LLM (Groq, Ollama, OpenAI)
+python-dotenv>=1.0
+accelerate>=0.26      # needed by the Sentence-Transformers trainer
+# Weeks 4-6
+fastapi>=0.110
+uvicorn[standard]>=0.29
+httpx>=0.27
+streamlit>=1.35
+pytest>=8.0
